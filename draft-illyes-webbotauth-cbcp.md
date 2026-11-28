@@ -142,9 +142,8 @@ its size, crawling may slow down the site or even take it offline altogether.
 Crawler operators MUST ensure that their crawlers are equipped with back-out
 logic that relies on at least the standard signals defined by
 {{Section 15.6 of HTTP-SEMANTICS}} and the 429 (Too Many Requests) status code
-defined in {{Section 4 of HTTP-429}}, honoring the `Retry-After` header field
-({{Section 10.2.3 of HTTP-SEMANTICS}}) when present, preferably also additional
-heuristics such as a change in the relative response time of the server.
+defined in {{Section 4 of HTTP-429}}, preferably also additional heuristics such
+as a change in the relative response time of the server.
 
 Therefore, crawlers SHOULD log already visited URLs, the number of requests sent
 to each resource, and the respective HTTP status codes in the responses,
