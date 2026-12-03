@@ -5,10 +5,10 @@
 Network Working Group                                          G. Illyes
 Internet-Draft                                                Google LLC
 Intended status: Informational                             M. Kuehlewind
-Expires: 26 April 2027                                          Ericsson
+Expires: 6 June 2027                                            Ericsson
                                                                  A. Kohn
                                                      Blind Five Year Old
-                                                         23 October 2026
+                                                         3 December 2026
 
 
                          Crawler best practices
@@ -40,7 +40,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 26 April 2027.
+   This Internet-Draft will expire on 6 June 2027.
 
 Copyright Notice
 
@@ -137,6 +137,14 @@ Table of Contents
    defined by the REP, crawlers further need to respect the X-robots-tag
    in the HTTP header.
 
+   Section 2.3.1.3 of [REP] treats a robots.txt response in the 400-499
+   range as unavailable, in which case the crawler MAY access any
+   resource on the server.  A 429 (Too Many Requests) response
+   (Section 4 of [HTTP-429]) is a request to slow down, not a statement
+   about the file.  Crawlers SHOULD NOT treat a 429 response to a
+   robots.txt fetch as unavailable, and SHOULD instead handle it as
+   unreachable (Section 2.3.1.4 of [REP]) until a later fetch succeeds.
+
 2.2.  Be easily identifiable through their user agent string
 
    As outlined in Section 2.2.1 of [REP] (Robots Exclusion Protocol;
@@ -166,8 +174,9 @@ User-Agent: Mozilla/5.0 (compatible; ExampleBot/0.1; +https://www.example.com/bo
    take it offline altogether.  Crawler operators SHOULD ensure that
    their crawlers are equipped with back-out logic that relies on at
    least the standard signals defined by Section 15.6 of
-   [HTTP-SEMANTICS], preferably also additional heuristics such as a
-   change in the relative response time of the server.
+   [HTTP-SEMANTICS] and the 429 (Too Many Requests) status code defined
+   in Section 4 of [HTTP-429], preferably also additional heuristics
+   such as a change in the relative response time of the server.
 
    Therefore, crawlers SHOULD log already visited URLs, the number of
    requests sent to each resource, and the respective HTTP status codes
@@ -285,6 +294,10 @@ User-Agent: Mozilla/5.0 (compatible; ExampleBot/0.1; +https://www.example.com/bo
 
 6.1.  Normative References
 
+   [HTTP-429] Nottingham, M. and R. Fielding, "Additional HTTP Status
+              Codes", RFC 6585, DOI 10.17487/RFC6585, April 2012,
+              <https://www.rfc-editor.org/rfc/rfc6585>.
+
    [HTTP-CACHING]
               Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,
               Ed., "HTTP Caching", STD 98, RFC 9111,
@@ -305,9 +318,9 @@ User-Agent: Mozilla/5.0 (compatible; ExampleBot/0.1; +https://www.example.com/bo
    [HTTPSIG-PROTOCOL]
               Meunier, T. and S. Major, "HTTP Message Signatures for
               automated traffic", Work in Progress, Internet-Draft,
-              draft-ietf-webbotauth-httpsig-protocol-00, 1 September
+              draft-ietf-webbotauth-httpsig-protocol-01, 29 October
               2026, <https://datatracker.ietf.org/doc/html/draft-ietf-
-              webbotauth-httpsig-protocol-00>.
+              webbotauth-httpsig-protocol-01>.
 
    [JAFAR]    Illyes, G., "A JSON-Based Format for Publishing IP Ranges
               of Automated HTTP Clients", Work in Progress, Internet-

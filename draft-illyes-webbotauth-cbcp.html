@@ -11,25 +11,25 @@
 <meta content="
        This document describes best practices for web crawlers. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="next generation" name="keyword">
 <meta content="unicorn" name="keyword">
 <meta content="sparkling distributed ledger" name="keyword">
 <meta content="draft-illyes-webbotauth-cbcp-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
     lxml 6.1.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.7
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
-    wcwidth 0.9.2
+    wcwidth 0.9.4
 -->
 <link href="draft-illyes-webbotauth-cbcp.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1030,7 +1030,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1045,11 +1045,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">cbcp</td>
-<td class="right">October 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Illyes, et al.</td>
-<td class="center">Expires 26 April 2027</td>
+<td class="center">Expires 6 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1062,12 +1062,12 @@ svg {
 <dd class="internet-draft">draft-illyes-webbotauth-cbcp-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-10-23" class="published">23 October 2026</time>
+<time datetime="2026-12-03" class="published">3 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-04-26">26 April 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-06">6 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1117,7 +1117,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 26 April 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 6 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1270,6 +1270,12 @@ site owners to opt out from crawling.<a href="#section-2.1-1" class="pilcrow">¶
 <p id="section-2.1-2">Especially if the website chooses not to use a robots.txt file as defined
 by the REP, crawlers further need to respect the <code>X-robots-tag</code> in the HTTP
 header.<a href="#section-2.1-2" class="pilcrow">¶</a></p>
+<p id="section-2.1-3"><span><a href="https://rfc-editor.org/rfc/rfc9309#section-2.3.1.3" class="relref">Section 2.3.1.3</a> of [<a href="#REP" class="cite xref">REP</a>]</span> treats a robots.txt response in the 400-499 range as
+unavailable, in which case the crawler <span class="bcp14">MAY</span> access any resource on the server. A
+429 (Too Many Requests) response (<span><a href="https://rfc-editor.org/rfc/rfc6585#section-4" class="relref">Section 4</a> of [<a href="#HTTP-429" class="cite xref">HTTP-429</a>]</span>) is a request to
+slow down, not a statement about the file. Crawlers <span class="bcp14">SHOULD NOT</span> treat a 429
+response to a robots.txt fetch as unavailable, and <span class="bcp14">SHOULD</span> instead handle it as
+unreachable (<span><a href="https://rfc-editor.org/rfc/rfc9309#section-2.3.1.4" class="relref">Section 2.3.1.4</a> of [<a href="#REP" class="cite xref">REP</a>]</span>) until a later fetch succeeds.<a href="#section-2.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="be-easily-identifiable-through-their-user-agent-string">
@@ -1293,7 +1299,7 @@ clearly identify both the crawler owner and its purpose as much as reasonably
 possible.<a href="#section-2.2-3" class="pilcrow">¶</a></p>
 <p id="section-2.2-4">Crawler operators that use cryptographic authentication <span class="bcp14">SHOULD</span> use a distinct
 <code>Signature-Agent</code> URL, and therefore a distinct key directory, for each crawler
-purpose, as described in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-webbotauth-httpsig-protocol-00#section-6.5" class="relref">Section 6.5</a> of [<a href="#HTTPSIG-PROTOCOL" class="cite xref">HTTPSIG-PROTOCOL</a>]</span>. This is the
+purpose, as described in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-webbotauth-httpsig-protocol-01#section-6.5" class="relref">Section 6.5</a> of [<a href="#HTTPSIG-PROTOCOL" class="cite xref">HTTPSIG-PROTOCOL</a>]</span>. This is the
 cryptographic counterpart of the purpose identification in the <code>User-Agent</code>
 header.<a href="#section-2.2-4" class="pilcrow">¶</a></p>
 </section>
@@ -1307,7 +1313,8 @@ header.<a href="#section-2.2-4" class="pilcrow">¶</a></p>
 its size, crawling may slow down the site or even take it offline altogether.
 Crawler operators <span class="bcp14">SHOULD</span> ensure that their crawlers are equipped with back-out
 logic that relies on at least the standard signals defined by
-<span><a href="https://rfc-editor.org/rfc/rfc9110#section-15.6" class="relref">Section 15.6</a> of [<a href="#HTTP-SEMANTICS" class="cite xref">HTTP-SEMANTICS</a>]</span>, preferably also additional heuristics such
+<span><a href="https://rfc-editor.org/rfc/rfc9110#section-15.6" class="relref">Section 15.6</a> of [<a href="#HTTP-SEMANTICS" class="cite xref">HTTP-SEMANTICS</a>]</span> and the 429 (Too Many Requests) status code
+defined in <span><a href="https://rfc-editor.org/rfc/rfc6585#section-4" class="relref">Section 4</a> of [<a href="#HTTP-429" class="cite xref">HTTP-429</a>]</span>, preferably also additional heuristics such
 as a change in the relative response time of the server.<a href="#section-2.3-1" class="pilcrow">¶</a></p>
 <p id="section-2.3-2">Therefore, crawlers <span class="bcp14">SHOULD</span> log already visited URLs, the number of requests sent
 to each resource, and the respective HTTP status codes in the responses,
@@ -1440,6 +1447,10 @@ this document mitigates, but does not eliminate, this risk.<a href="#section-4-4
 <a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
+<dt id="HTTP-429">[HTTP-429]</dt>
+        <dd>
+<span class="refAuthor">Nottingham, M.</span> and <span class="refAuthor">R. Fielding</span>, <span class="refTitle">"Additional HTTP Status Codes"</span>, <span class="seriesInfo">RFC 6585</span>, <span class="seriesInfo">DOI 10.17487/RFC6585</span>, <time datetime="2012-04" class="refDate">April 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6585">https://www.rfc-editor.org/rfc/rfc6585</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="HTTP-CACHING">[HTTP-CACHING]</dt>
         <dd>
 <span class="refAuthor">Fielding, R., Ed.</span>, <span class="refAuthor">Nottingham, M., Ed.</span>, and <span class="refAuthor">J. Reschke, Ed.</span>, <span class="refTitle">"HTTP Caching"</span>, <span class="seriesInfo">STD 98</span>, <span class="seriesInfo">RFC 9111</span>, <span class="seriesInfo">DOI 10.17487/RFC9111</span>, <time datetime="2022-06" class="refDate">June 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9111">https://www.rfc-editor.org/rfc/rfc9111</a>&gt;</span>. </dd>
@@ -1454,7 +1465,7 @@ this document mitigates, but does not eliminate, this risk.<a href="#section-4-4
 <dd class="break"></dd>
 <dt id="HTTPSIG-PROTOCOL">[HTTPSIG-PROTOCOL]</dt>
         <dd>
-<span class="refAuthor">Meunier, T.</span> and <span class="refAuthor">S. Major</span>, <span class="refTitle">"HTTP Message Signatures for automated traffic"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-webbotauth-httpsig-protocol-00</span>, <time datetime="2026-09-01" class="refDate">1 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-webbotauth-httpsig-protocol-00">https://datatracker.ietf.org/doc/html/draft-ietf-webbotauth-httpsig-protocol-00</a>&gt;</span>. </dd>
+<span class="refAuthor">Meunier, T.</span> and <span class="refAuthor">S. Major</span>, <span class="refTitle">"HTTP Message Signatures for automated traffic"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-webbotauth-httpsig-protocol-01</span>, <time datetime="2026-10-29" class="refDate">29 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-webbotauth-httpsig-protocol-01">https://datatracker.ietf.org/doc/html/draft-ietf-webbotauth-httpsig-protocol-01</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="JAFAR">[JAFAR]</dt>
         <dd>
